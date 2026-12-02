@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>你畫我猜</title>
+  <link rel="stylesheet" href="style.css">
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+  <div id="modeBadge" class="mode-badge" hidden>單機測試模式</div>
+
+  <!-- 載入中 -->
+  <section id="viewLoading" class="view view-center">
+    <div class="logo">🎨</div>
+    <p class="muted">載入中…</p>
+  </section>
+
+  <!-- 首頁 -->
+  <section id="viewHome" class="view view-center" hidden>
+    <div class="logo">🎨</div>
+    <h1>你畫我猜</h1>
+    <p class="muted" id="homeHello"></p>
+    <p class="error" id="homeError" hidden></p>
+    <button class="btn btn-primary btn-lg" id="btnCreate">建立新房間</button>
+    <div class="divider"><span>或輸入房間代碼</span></div>
+    <form class="join-row" id="joinForm">
+      <input id="joinCode" maxlength="4" placeholder="例如 AB12" autocomplete="off" autocapitalize="characters">
+      <button class="btn" type="submit">加入</button>
+    </form>
+  </section>
+
+  <!-- 大廳 -->
+  <section id="viewLobby" class="view" hidden>
+    <header class="topbar">
+      <button class="btn-text" id="btnLeaveLobby">‹ 離開</button>
+      <span class="muted">等待玩家加入</span>
+      <span></span>
+    </header>
+    <div class="lobby-body">
+      <div class="room-card">
+        <div class="muted small">房間代碼</div>
+        <div class="room-code" id="lobbyCode">----</div>
+        <button class="btn btn-primary" id="btnInvite">📨 邀請 LINE 好友</button>
+      </div>
+
+      <h2>玩家 <span class="muted" id="lobbyCount"></span></h2>
+      <ul class="player-list" id="lobbyPlayers"></ul>
+
+      <div class="settings" id="lobbySettings">
+        <label>輪數
+          <select id="setRounds"><option value="1">1 輪</option><option value="2">2 輪</option><option value="3">3 輪</option></select>
+        </label>
+        <label>作畫時間
+          <select id="setTime"><option value="60">60 秒</option><option value="80">80 秒</option><option value="100">100 秒</option></select>
+        </label>
+      </div>
+      <p class="muted center" id="lobbyWait"></p>
+      <button class="btn btn-primary btn-lg" id="btnStart">開始遊戲</button>
+    </div>
+  </section>
+
+  <!-- 遊戲 -->
+  <section id="viewGame" class="view game" hidden>
+    <header class="topbar">
+      <button class="btn-text" id="btnLeaveGame">‹ 離開</button>
+      <span class="round" id="roundLabel"></span>
+      <span class="timer" id="timerLabel"></span>
+    </header>
+    <div class="wordbar" id="wordbar"></div>
+    <div class="timebar"><div id="timebarFill"></div></div>
+
+    <div class="board-wrap">
+      <canvas id="board"></canvas>
+      <div class="overlay" id="overlay" hidden></div>
+    </div>
+
+    <div class="tools" id="tools" hidden>
+      <div class="colors" id="colors"></div>
+      <div class="tool-btns">
+        <button class="tool" data-size="0" title="細"><i style="--d:6px"></i></button>
+        <button class="tool" data-size="1" title="中"><i style="--d:11px"></i></button>
+        <button class="tool" data-size="2" title="粗"><i style="--d:18px"></i></button>
+        <button class="tool" id="btnEraser" title="橡皮擦">🧽</button>
+        <button class="tool" id="btnUndo" title="復原">↶</button>
+        <button class="tool" id="btnClear" title="全部清除">🗑️</button>
+      </div>
+    </div>
+
+    <ul class="score-strip" id="scoreStrip"></ul>
+    <ul class="chat" id="chat"></ul>
+    <form class="guess-bar" id="guessForm">
+      <input id="guessInput" maxlength="40" autocomplete="off" placeholder="輸入你的答案…">
+      <button class="btn btn-primary" type="submit">送出</button>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
