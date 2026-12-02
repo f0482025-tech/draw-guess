@@ -2,7 +2,7 @@
 
 // 1) LINE LIFF ID（在 LINE Developers → LINE Login channel → LIFF 分頁取得）
 //    留空字串 = 「單機測試模式」：不用 LINE，同一個瀏覽器開多個分頁就能測試。
-export const LIFF_ID = '';
+export const LIFF_ID = '2012918524-eEf5FESh';
 
 // 2) Firebase 設定（Firebase 主控台 → 專案設定 → 你的應用程式 → SDK 設定）
 //    留空 = 使用瀏覽器本機儲存（只能同一台電腦、同一個瀏覽器的分頁互相連線）。
